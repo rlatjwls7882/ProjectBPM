@@ -11,8 +11,10 @@ import java.time.LocalDateTime;
 public interface BoardRepository extends CrudRepository<Board, Long> {
     long countBoardsByUserId(String id);
     Board findByBoardNum(Long boardNum);
-    Page<Board> findByTitleContainingIgnoreCase(String title, Pageable pageable);
-    Page<Board> findByUserIdAndTitleContainingIgnoreCase(String id, String title, Pageable pageable);
+//    Page<Board> findByTitleContainingIgnoreCase(String title, Pageable pageable);
+    Page<Board> findByTitleContainingIgnoreCaseOrderByInDateDesc(String title, Pageable pageable);
+//    Page<Board> findByUserIdAndTitleContainingIgnoreCase(String id, String title, Pageable pageable);
+    Page<Board> findByUserIdAndTitleContainingIgnoreCaseOrderByInDateDesc(String id, String title, Pageable pageable);
     @Query(
             value = """
             SELECT b from Board b
@@ -64,6 +66,6 @@ public interface BoardRepository extends CrudRepository<Board, Long> {
             SELECT COUNT(b) from Board b
             WHERE b.category.num = :categoryNum
             """)
-    Page<Board> findBoardsByCategoryNum(Long categoryNum, Pageable pageable);
+    Page<Board> findBoardsByCategoryNumOrderByInDateDesc(Long categoryNum, Pageable pageable);
     Long countByCategoryNum(long categoryNum);
 }

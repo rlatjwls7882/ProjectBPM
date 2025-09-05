@@ -91,7 +91,7 @@ public class BoardServiceImpl implements BoardService {
     public Page<BoardDto> getLists(String sortType, String query, int pageNumber) {
         Pageable pageable = PageRequest.of(pageNumber, PAGE_SIZE, latest);
         if(sortType.equals("latest")) {
-            return boardRepository.findByTitleContainingIgnoreCase(query, pageable).map(BoardDto::new);
+            return boardRepository.findByTitleContainingIgnoreCaseOrderByInDateDesc(query, pageable).map(BoardDto::new);
         } else {
             LocalDateTime start = getStartTime(sortType);
             return boardRepository.findBoardsSortedByViews(start, query, pageable).map(BoardDto::new);
@@ -110,7 +110,7 @@ public class BoardServiceImpl implements BoardService {
     public Page<BoardDto> getLists(String sortType, String query, String id, int pageNumber) {
         Pageable pageable = PageRequest.of(pageNumber, PAGE_SIZE, latest);
         if(sortType.equals("latest")) {
-            return boardRepository.findByUserIdAndTitleContainingIgnoreCase(id, query, pageable).map(BoardDto::new);
+            return boardRepository.findByUserIdAndTitleContainingIgnoreCaseOrderByInDateDesc(id, query, pageable).map(BoardDto::new);
         } else {
             LocalDateTime start = getStartTime(sortType);
             return boardRepository.findBoardsByUserIdSortedByViews(id, start, query, pageable).map(BoardDto::new);
@@ -128,7 +128,7 @@ public class BoardServiceImpl implements BoardService {
     public Page<BoardDto> getLists(long categoryNum, String sortType, int pageNumber) {
         Pageable pageable = PageRequest.of(pageNumber, PAGE_SIZE, latest);
         if(sortType.equals("latest")) {
-            return boardRepository.findBoardsByCategoryNum(categoryNum, pageable).map(BoardDto::new);
+            return boardRepository.findBoardsByCategoryNumOrderByInDateDesc(categoryNum, pageable).map(BoardDto::new);
         } else {
             LocalDateTime start = getStartTime(sortType);
             return boardRepository.findBoardsByCategoryNumSortedByViews(categoryNum, start, pageable).map(BoardDto::new);

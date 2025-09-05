@@ -1,3 +1,11 @@
+/* 페이지 버튼 */
+.page-button:hover {
+    background-color: #999999;
+}
+.page-button.active {
+    background-color: #888888;
+}
+
 /* 검색창 */
 .search {
     width: 100%;
@@ -72,4 +80,42 @@
 .board-meta {
     font-size: 14px;
     color: #666;
+}
+
+/* 모바일 대응 */
+@media screen and (max-width: 768px) {
+    /* 검색창: 좌우 여백 줄이기 */
+    .search {
+        font-size: 14px;
+        padding: 10px 35px 10px 35px;
+        background-position: 8px center;
+    }
+
+    /* 게시판 레이아웃 */
+    .board-wrapper {
+        flex-direction: column;
+        width: 100%;
+        padding: 10px;
+        gap: 10px;
+    }
+    .left-container,
+    .right-container {
+        display: none;
+    }
+    .board-container {
+        width: 100%;
+        margin: 0;
+    }
+
+    /* 게시물 카드 */
+    .board-item {
+        padding: 15px;
+        margin-bottom: 12px;
+    }
+    .board-title {
+        font-size: 16px;
+    }
+    .board-meta {
+        font-size: 12px;
+    }
 }

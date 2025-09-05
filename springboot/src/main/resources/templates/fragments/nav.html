@@ -19,9 +19,23 @@
             border-radius: 5px;
             font-weight: bold;
         }
+
+        @media screen and (max-width: 768px) {
+            .mobile-menu-icon { display: block; cursor: pointer; color: white; padding: 10px; }
+            #mobile-menu a { display: block; padding: 10px; background: #333; color: white; text-decoration: none; }
+            #mobile-menu a:hover { background: #444; }
+        }
     </style>
     <div class="top-nav" style="margin-top: 30px; margin-right: 50px; margin-bottom: 30px;">
         <img th:src="@{/images/logo.png}" alt="사이트 로고" class="logo" onclick="window.location.href='/'" onmousedown="if(event.button === 1) window.open('/', '_blank');" style="cursor: pointer;">
+        <div class="mobile-menu-icon" onclick="toggleMenu()" style="display:none;">
+            <i class="fa-solid fa-bars fa-2x"></i>
+        </div>
+        <div id="mobile-menu" style="display:none;">
+            <a href="/">홈</a>
+            <a href="/login">로그인</a>
+            <a href="/logout">로그아웃</a>
+        </div>
         <div style="float: right;">
             <div onclick="toggleProfileMenu()" style="cursor: pointer;">
                 <i class="fa-regular fa-circle-user fa-3x"></i>
@@ -40,12 +54,21 @@
     <script>
         function toggleProfileMenu() {
             let menu = document.getElementById("profile-menu");
-            if (menu.style.display === "block") {
+            if(menu.style.display === "block") {
                 menu.style.display = "none";
             } else {
                 menu.style.display = "block";
             }
         }
+        function toggleMenu() {
+            let menu = document.getElementById("mobile-menu");
+            if(menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+
     </script>
 </th:block>
 </html>

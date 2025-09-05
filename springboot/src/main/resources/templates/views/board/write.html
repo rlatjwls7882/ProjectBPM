@@ -58,6 +58,29 @@
         #markdown-content img {
             width: calc(100%);
         }
+
+        @media screen and (max-width: 768px) {
+            .board-container {
+                flex-direction: column;
+                width: 100%;
+                padding: 10px;
+            }
+            .board-item {
+                flex: 1 1 100% !important;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            input[type=text], textarea {
+                font-size: 14px;
+            }
+            #parsed-title {
+                font-size: 1.5em !important;
+            }
+            #markdown-content {
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        }
     </style>
 </head>
 <body>

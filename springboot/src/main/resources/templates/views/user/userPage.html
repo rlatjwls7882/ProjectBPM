@@ -6,14 +6,6 @@
     <title th:text="${userDto.name + '님의 글'}">userName</title>
     <link rel="stylesheet" href="/css/board.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
-    <style>
-        .page-button:hover {
-            background-color: #999999;
-        }
-        .page-button.active {
-            background-color: #888888;
-        }
-    </style>
 </head>
 <body>
 <header th:replace="~{fragments/header :: fragment-header}"></header>

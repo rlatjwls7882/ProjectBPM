@@ -57,6 +57,24 @@
             box-sizing: border-box;
             border-radius: 10px;
         }
+
+        @media screen and (max-width: 768px) {
+            .board-container {
+                width: 100%;
+                padding: 10px;
+            }
+            .board-item {
+                padding: 15px;
+            }
+            .board-item div[style*="font-size: 3em"] {
+                font-size: 1.5em !important;
+            }
+            #markdown-content {
+                font-size: 14px;
+                line-height: 1.6;
+                word-break: break-word;
+            }
+        }
     </style>
 </head>
 <body>
