@@ -9,12 +9,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * 사용자 서비스 구현 클래스입니다.
- * 사용자 정보를 조회, 저장, 수정하는 기능을 제공합니다.
- * @see UserRepository
- * @see PasswordEncoder
- */
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -24,20 +18,22 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
 
     /**
-     * 사용자 아이디로 사용자 정보를 조회합니다.
-     * @param id 사용자 아이디
+     * 사용자 ID로 사용자 정보 조회
+     *
+     * @param userId 사용자 ID
      * @return UserDto 사용자 정보
      * @throws IllegalArgumentException 해당 아이디가 존재하지 않을 경우 예외 발생
      */
     @Override
-    public UserDto getUserById(String id) {
-        User user = userRepository.findUserById(id);
+    public UserDto getUserById(String userId) {
+        User user = userRepository.findUserById(userId);
         if(user==null) throw new IllegalArgumentException("해당 아이디는 존재하지 않습니다.");
         return new UserDto(user);
     }
 
     /**
-     * 사용자 이메일로 사용자 정보를 조회합니다.
+     * 사용자 이메일로 사용자 정보 조회
+     *
      * @param email 사용자 이메일
      * @return UserDto 사용자 정보
      * @throws IllegalArgumentException 해당 이메일이 존재하지 않을 경우 예외 발생
@@ -50,32 +46,35 @@ public class UserServiceImpl implements UserService {
     }
 
     /**
-     * 사용자 아이디로 사용자 이름을 조회합니다.
-     * @param id 사용자 아이디
+     * 사용자 ID로 사용자 이름 조회
+     *
+     * @param userId 사용자 ID
      * @return UserDto 사용자 정보
      * @throws IllegalArgumentException 해당 아이디가 존재하지 않을 경우 예외 발생
      */
     @Override
-    public String getUserName(String id) {
-        UserDto userDto = getUserById(id);
+    public String getUserName(String userId) {
+        UserDto userDto = getUserById(userId);
         if(userDto==null) throw new IllegalArgumentException("해당 아이디는 존재하지 않습니다.");
         return userDto.getName();
     }
 
     /**
-     * 사용자 아이디가 존재하는지 확인합니다.
-     * @param id 사용자 아이디
-     * @return boolean 아이디 존재 여부
+     * 사용자 ID가 존재하는지 확인
+     *
+     * @param userId 사용자 ID
+     * @return ID 존재 여부
      */
     @Override
-    public boolean existsById(String id) {
-        return userRepository.existsById(id);
+    public boolean existsById(String userId) {
+        return userRepository.existsById(userId);
     }
 
     /**
-     * 사용자 이름이 존재하는지 확인합니다.
+     * 사용자 이름이 존재하는지 확인
+     *
      * @param name 사용자 이름
-     * @return boolean 이름 존재 여부
+     * @return 이름 존재 여부
      */
     @Override
     public boolean existsByName(String name) {

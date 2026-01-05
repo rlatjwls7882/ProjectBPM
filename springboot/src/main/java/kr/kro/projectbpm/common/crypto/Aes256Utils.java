@@ -8,14 +8,10 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-/**
- * AES-256 기반 대칭키 암호화 유틸리티입니다.
- * CBC 모드와 랜덤 IV를 사용하며, 비밀번호는 SHA-256으로 해싱하여 키를 생성합니다.
- */
 public final class Aes256Utils {
     private Aes256Utils() {} // 유틸 클래스 인스턴스화 방지
     /**
-     * 비밀번호를 SHA-256으로 해싱하여 AES 키를 생성합니다.
+     * 비밀번호를 SHA-256으로 해싱하여 AES 키를 생성
      *
      * @param password AES 키로 사용할 비밀번호
      * @return AES-256용 SecretKeySpec
@@ -27,7 +23,7 @@ public final class Aes256Utils {
     }
 
     /**
-     * AES-256 CBC 모드로 문자열을 암호화합니다.
+     * AES-256 CBC 모드로 문자열을 암호화
      *
      * @param plainText 암호화할 평문
      * @param password  암호화 키를 만들 비밀번호
@@ -51,7 +47,7 @@ public final class Aes256Utils {
     }
 
     /**
-     * AES-256 CBC 모드로 암호문을 복호화합니다.
+     * AES-256 CBC 모드로 암호문을 복호화
      *
      * @param encryptedText Base64 인코딩된 IV + 암호문
      * @param password 암호화에 사용한 동일한 비밀번호

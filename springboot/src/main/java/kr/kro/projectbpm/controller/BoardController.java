@@ -4,6 +4,7 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import kr.kro.projectbpm.common.util.CookieUtils;
 import kr.kro.projectbpm.common.util.SessionUtils;
 import kr.kro.projectbpm.dto.BoardDto;
 import kr.kro.projectbpm.service.BoardService;
@@ -19,14 +20,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-/**
- * 게시판 관련 요청을 처리하는 컨트롤러입니다.
- * 게시글 작성, 읽기, 수정, 삭제 등의 기능을 제공합니다.
- * @see BoardService
- * @see UserService
- * @see ViewService
- * @see CategoryService
- */
 @Controller
 @RequiredArgsConstructor
 public class BoardController {
@@ -36,7 +29,8 @@ public class BoardController {
     private final CategoryService categoryService;
 
     /**
-     * 게시판 글 작성 페이지로 이동합니다.
+     * 게시판 글 작성 페이지로 이동
+     *
      * @param model 게시글 초기 정보를 담을 모델 객체
      * @param session HTTP 세션 객체
      * @return 게시글 작성 페이지의 뷰 이름
@@ -49,17 +43,18 @@ public class BoardController {
             model.addAttribute("boardDto", boardDto);
             model.addAttribute("categoryList", categoryService.getCategories(id));
             return "views/board/write";
-        } catch (IllegalStateException e) { // 세션에 id가 없을 때
+        } catch(IllegalStateException e) { // 세션에 id가 없을 때
             session.setAttribute("beforeURL", "/write");
             return "redirect:/login/login";
-        } catch (Exception e) {
+        } catch(Exception e) {
             System.out.println("Error : write board(Get) = " + e);
             return "redirect:/login/login";
         }
     }
 
     /**
-     * 게시글을 작성합니다.
+     * 게시글을 작성함
+     *
      * @param title 게시글 제목
      * @param content 게시글 내용
      * @param categoryNum 카테고리 번호
@@ -74,7 +69,7 @@ public class BoardController {
             long boardNum = boardService.createBoard(title, content, id, categoryNum);
             redirectAttributes.addFlashAttribute("msg", "write_success");
             return "redirect:/read/"+boardNum;
-        } catch (Exception e) {
+        } catch(Exception e) {
             System.out.println("Error : write board(Post) = " + e);
             redirectAttributes.addFlashAttribute("msg", "write_failed");
             redirectAttributes.addFlashAttribute("title", title);
@@ -84,7 +79,8 @@ public class BoardController {
     }
 
     /**
-     * 게시글을 읽어오는 메서드입니다.
+     * 게시글을 읽어옴
+     *
      * @param boardNum 게시글 번호
      * @param model 게시글 정보를 담을 모델 객체
      * @param request HTTP 요청 객체
@@ -94,19 +90,9 @@ public class BoardController {
     @GetMapping("/read/{boardNum}")
     public String read(@PathVariable long boardNum, Model model, HttpServletRequest request, HttpServletResponse response) {
         try {
-            boolean chk = true;
             String cookieName = "visited_"+boardNum;
-            Cookie[] cookies = request.getCookies();
-            if(cookies != null) {
-                for(Cookie cookie : cookies) {
-                    if(cookie.getName().equals(cookieName)) {
-                        chk = false;
-                        break;
-                    }
-                }
-            }
             BoardDto boardDto = boardService.getBoard(boardNum);
-            if(chk) {
+            if(CookieUtils.getCookie(cookieName, request)==null) {
                 Cookie cookie = new Cookie(cookieName, "true");
                 cookie.setMaxAge(60*60*24); // 24시간
                 cookie.setPath("/read");
@@ -123,7 +109,8 @@ public class BoardController {
     }
 
     /**
-     * 게시글을 검색합니다.
+     * 게시글을 검색함
+     *
      * @param query 검색어
      * @param sort 정렬 기준 (latest, views, likes)
      * @param page 페이지 번호
@@ -139,7 +126,8 @@ public class BoardController {
     }
 
     /**
-     * 게시글을 삭제합니다.
+     * 게시글을 삭제함
+     *
      * @param boardNum 게시글 번호
      * @param session HTTP 세션 객체
      * @param redirectAttributes 리다이렉트 시 전달할 속성
@@ -160,7 +148,8 @@ public class BoardController {
     }
 
     /**
-     * 게시글 수정 페이지로 이동합니다.
+     * 게시글 수정 페이지로 이동함
+     *
      * @param boardNum 게시글 번호
      * @param response HTTP 응답 객체
      * @param session HTTP 세션 객체
@@ -185,7 +174,8 @@ public class BoardController {
     }
 
     /**
-     * 게시글을 수정합니다.
+     * 게시글을 수정함
+     *
      * @param boardNum 게시글 번호
      * @param title 수정할 제목
      * @param content 수정할 내용
@@ -202,7 +192,7 @@ public class BoardController {
             boardService.editBoard(boardNum, title, content);
             categoryService.linkCategory(boardNum, categoryNum);
             redirectAttributes.addFlashAttribute("msg", "edit_success");
-        } catch (Exception e) {
+        } catch(Exception e) {
             System.out.println("Error : edit board(Post) = " + e);
             redirectAttributes.addFlashAttribute("msg", "edit_failed");
         }

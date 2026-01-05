@@ -97,6 +97,7 @@ server.ssl.key-alias=keystore
  ┃ ┃ ┃ ┃ ┃ ┣ 📂intercepter
  ┃ ┃ ┃ ┃ ┃ ┃ ┗ 📜GlobalInterceptor.java
  ┃ ┃ ┃ ┃ ┃ ┗ 📂util
+ ┃ ┃ ┃ ┃ ┃ ┃ ┣ 📜CookieUtils.java
  ┃ ┃ ┃ ┃ ┃ ┃ ┣ 📜MaskingUtils.java
  ┃ ┃ ┃ ┃ ┃ ┃ ┗ 📜SessionUtils.java
  ┃ ┃ ┃ ┃ ┣ 📂controller
@@ -180,17 +181,17 @@ server.ssl.key-alias=keystore
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-XML                             17              7              6           2207
-HTML                            13            103             16           1589
-Java                            40            231            640           1518
+XML                             21              7              6           2324
+HTML                            13            107             17           1631
+Java                            41            232            609           1515
 Bourne Shell                     1             26             48            185
+CSS                              2             18              7            137
 DOS Batch                        1             15              0            134
-CSS                              2             14              2            100
 Maven                            1              5              2             97
 Properties                       4              8             25             37
 Text                             2              1              0              8
 -------------------------------------------------------------------------------
-SUM:                            81            410            739           5875
+SUM:                            86            419            714           6068
 -------------------------------------------------------------------------------
 ```
 

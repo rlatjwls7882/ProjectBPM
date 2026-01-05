@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="ProjectBPM은 JAVA - Spring Boot 기반 블로그 플랫폼입니다.">
+    <meta name="description" th:content="'ProjectBPM의 ' + ${userDto.name + '님의 글 목록 페이지입니다.'}"/>
     <title th:text="${userDto.name + '님의 글'}">userName</title>
     <link rel="stylesheet" href="/css/board.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
