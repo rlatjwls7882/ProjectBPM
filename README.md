@@ -199,3 +199,15 @@ SUM:                            86            419            714           6046
 - [정식 서비스](https://projectbpm.kro.kr)
 - HTTPS: ZeroSSL + Nginx SSL 적용
 - Google Search Console 등록 완료
+
+## Google Search Console 실적
+
+### 노출수 및 클릭수
+<img width="876" height="403" alt="{DB09B9E9-0047-47CA-ADAF-47DDD11E932C}" src="https://github.com/user-attachments/assets/32711a6c-aa6a-4854-8b9a-6c19e972780e" />
+
+### 검색어
+<img width="865" height="599" alt="{7F9499E8-C11D-4A05-BCE9-EF8526EC0151}" src="https://github.com/user-attachments/assets/99c1e1fb-480f-4643-b5d6-2a008ad39f58" />
+
+### 국가
+<img width="856" height="600" alt="{48C6BDA1-AAD9-4C3A-AB5B-BE290FDE5E1D}" src="https://github.com/user-attachments/assets/67ad0521-141d-456c-950d-361ca51dbe3a" />
+
